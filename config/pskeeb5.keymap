@@ -39,12 +39,6 @@
             quick-tap-ms = <200>;
             bindings = <&mo>, <&kp>;
         };
-        rot_msc: sensor_rotate_msc {
-            compatible = "zmk,behavior-sensor-rotate";
-            #sensor-binding-cells = <0>;
-            bindings = <&msc MOVE_Y(280)>, <&msc MOVE_Y(-280)>;
-            tap-ms = <20>;
-        };
     };
 
     conditional_layers {
@@ -79,7 +73,7 @@
             &kp LSHFT HRMR(Z,       X,     C,     V)   &kp B        &kp N  HRML(M,     COMMA,   DOT,     FSLH)     &kp ESC
                       &kp K_POWER &lt 1 ENTER &lt 3 ESC &mkp RCLK    &mkp LCLK &lt 2 BSPC &mt LSHFT SPACE &kp C_PP
             >;
-            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &rot_msc>;
+            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp SCRL_UP SCRL_DOWN>;
         };
 
         // Layer 1: num_symbol_layer
@@ -90,10 +84,10 @@
             &kp LSHFT &kp F1  &kp F2  &kp F3  &kp F4  &kp PG_DN    &kp KP_MULTIPLY  &kp N1  &kp N2  &kp N3  &kp KP_DIVIDE &kp ESC
                       &win_sleep &trans &trans &trans              &trans &kp N0 &kp DOT &trans
             >;
-            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &rot_msc>;
+            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp SCRL_UP SCRL_DOWN>;
         };
 
-        // Layer 2: Fn_layer (此处按键修改为标准 SCRL_UP / SCRL_DOWN)
+        // Layer 2: Fn_layer
         Fn_layer {
             bindings = <
             &kp TAB   &kp SQT  &kp DQT  &kp EXCL &kp STAR  &kp TILDE    &msc SCRL_UP    &kp UNDER &trans   &kp GRAVE &kp PIPE &kp BSKP
@@ -101,7 +95,7 @@
             &kp LSHFT &trans   &kp PRCNT &trans  &kp CARET &kp BSLH     &kp AMPS        &trans    &trans   &trans    &trans   &kp ESC
                                &trans   &trans   &trans    &trans       &trans          &trans    &trans   &trans
             >;
-            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &rot_msc>;
+            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp SCRL_UP SCRL_DOWN>;
         };
 
         // Layer 3: Nav_layer
@@ -112,7 +106,7 @@
             &kp LSHFT &trans     &trans      &trans  &trans &kp LC(LEFT)   &kp C_NEXT    &kp C_MUTE    &kp C_VOL_DN  &kp C_VOL_UP     &kp C_PP   &kp ESC
                                  &trans      &trans  &trans &trans         &trans        &trans        &trans        &trans
             >;
-            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &rot_msc>;
+            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp SCRL_UP SCRL_DOWN>;
         };
 
         // Layer 4: mouse_layer
@@ -123,7 +117,7 @@
             &kp LSHFT &trans       &trans       &trans     &trans       &trans         &trans    &trans    &trans    &trans    &trans    &kp ESC
                                    &trans       &trans     &trans       &trans         &trans    &trans    &trans    &trans
             >;
-            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &rot_msc>;
+            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp SCRL_UP SCRL_DOWN>;
         };
 
         // Layer 5: setting_layer
@@ -134,7 +128,7 @@
             &trans    &trans &trans &bt BT_CLR   &bt BT_SEL 2 &trans    &trans &trans &trans &trans &trans &trans
                              &trans &trans       &trans       &trans    &trans &trans &trans &trans
             >;
-            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &rot_msc>;
+            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp SCRL_UP SCRL_DOWN>;
         };
 
         // Layer 6: layer_1
@@ -145,7 +139,7 @@
             &kp LSHFT &kp Z &kp X &kp C &kp V &kp B    &kp N &kp M &kp COMMA &kp DOT &kp FSLH &kp ESC
                             &to 0 &kp ENTER &kp ESC &mkp RCLK &mkp LCLK &kp BSPC &kp SPACE &kp C_PP
             >;
-            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &rot_msc>;
+            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp SCRL_UP SCRL_DOWN>;
         };
 
         // Layer 7: layer_2
@@ -156,7 +150,7 @@
             &kp LSHFT &kp Z &kp X &kp C &kp V &kp B    &kp N &kp M &kp COMMA &kp DOT &kp FSLH &kp ESC
                             &to 0 &kp ENTER &kp ESC &mkp RCLK &mkp LCLK &kp BSPC &kp SPACE &kp C_PP
             >;
-            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &rot_msc>;
+            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp SCRL_UP SCRL_DOWN>;
         };
     };
 };
