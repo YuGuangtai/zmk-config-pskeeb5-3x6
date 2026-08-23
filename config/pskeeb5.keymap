@@ -93,11 +93,11 @@
             sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &rot_msc>;
         };
 
-        // Layer 2: Fn_layer
+        // Layer 2: Fn_layer (修正了按键区域中的 msc 语法)
         Fn_layer {
             bindings = <
-            &kp TAB   &kp SQT  &kp DQT  &kp EXCL &kp STAR  &kp TILDE    &msc MOVE_Y(280) &kp UNDER &trans   &kp GRAVE &kp PIPE &kp BSKP
-            &kp LCTRL &kp AT   &kp HASH &kp DLLR &kp LPAR  &kp RPAR     &msc MOVE_Y(-280) &kp LBKT  &kp RBKT &kp LBRC  &kp RBRC &kp SQT
+            &kp TAB   &kp SQT  &kp DQT  &kp EXCL &kp STAR  &kp TILDE    &msc SCRL_UP    &kp UNDER &trans   &kp GRAVE &kp PIPE &kp BSKP
+            &kp LCTRL &kp AT   &kp HASH &kp DLLR &kp LPAR  &kp RPAR     &msc SCRL_DOWN  &kp LBKT  &kp RBKT &kp LBRC  &kp RBRC &kp SQT
             &kp LSHFT &trans   &kp PRCNT &trans  &kp CARET &kp BSLH     &kp AMPS        &trans    &trans   &trans    &trans   &kp ESC
                                &trans   &trans   &trans    &trans       &trans          &trans    &trans   &trans
             >;
